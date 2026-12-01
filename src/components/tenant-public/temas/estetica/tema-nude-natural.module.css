@@ -1,0 +1,1097 @@
+/* ══════════════════════════════════════════════════════════
+   Nude Natural — estética/spa com vibe natural e orgânica.
+   Público feminino: bege quente, serifada Fraunces, curvas
+   generosas e muito ar. Todas as cores vivem aqui, nunca no
+   JSX — o accent vem do tenant via var(--accent).
+   ══════════════════════════════════════════════════════════ */
+
+.root {
+  --est-bg: #f5f0eb;
+  --est-text: #3d2e1e;
+  --est-muted: #7a6a58;
+  --est-surface: #fffbf7;
+  --est-card: #ffffff;
+  --est-border: #e4d8cc;
+  --est-primary: var(--accent, #c4956a);
+  --est-secondary: var(--store-accent-secondary, #8b9f82);
+  --est-primary-soft: color-mix(in srgb, var(--est-primary) 10%, transparent);
+  --est-primary-hair: color-mix(in srgb, var(--est-primary) 25%, transparent);
+  --est-shadow: 0 20px 50px -20px rgba(61, 46, 30, 0.16);
+  --est-shadow-soft: 0 14px 36px -18px rgba(61, 46, 30, 0.18);
+  --est-radius: 24px;
+
+  background: var(--est-bg);
+  color: var(--est-text);
+  min-height: 100%;
+  font-family: var(--est-sans, system-ui, sans-serif);
+}
+
+/* Linha decorativa curta com fade nas duas pontas. */
+.heroRule,
+.sectionRule {
+  width: 60px;
+  height: 2px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--est-primary) 25%,
+    var(--est-primary) 75%,
+    transparent 100%
+  );
+}
+
+/* ── 1. Header ─────────────────────────────────────────── */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--est-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--est-border) 50%, transparent);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.05rem 1.25rem;
+}
+
+.headerBrand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.headerName {
+  font-family: var(--est-serif, serif);
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--est-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerLogo {
+  height: 48px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .headerLogo {
+    height: 60px;
+    max-width: 260px;
+  }
+}
+
+.headerNav {
+  display: none;
+  flex: 1;
+  justify-content: center;
+  gap: 1.75rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.headerNav a {
+  color: var(--est-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.headerNav a:hover {
+  color: var(--est-primary);
+}
+
+.headerActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.headerLogin {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--est-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.headerLogin:hover {
+  color: var(--est-text);
+}
+
+/* CTA pill preenchido — a única peça sólida em accent do topo. */
+.ctaPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--est-primary);
+  color: var(--store-accent-text, #fff);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.72rem 1.35rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.ctaPill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--est-primary) 65%, transparent);
+}
+
+@media (min-width: 900px) {
+  .headerNav {
+    display: flex;
+  }
+}
+
+/* ── 2. Hero ───────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh;
+  overflow: hidden;
+  background: var(--est-bg);
+}
+
+/* Formas orgânicas — só quando não há foto, para o bege não ficar chapado. */
+.heroSemFoto::before,
+.heroSemFoto::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--est-secondary);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.heroSemFoto::before {
+  width: 34rem;
+  height: 34rem;
+  top: -11rem;
+  right: -9rem;
+}
+
+.heroSemFoto::after {
+  width: 23rem;
+  height: 23rem;
+  bottom: -8rem;
+  left: -6rem;
+}
+
+.heroSemFoto .heroInner::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: -4rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: var(--est-primary);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.heroMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0 0 0 20%;
+  background: var(--est-surface);
+}
+
+.heroMediaImg {
+  object-fit: cover;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+.heroTexto {
+  position: relative;
+  z-index: 2;
+  max-width: 32rem;
+}
+
+.heroEyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--est-primary);
+}
+
+.heroTitle {
+  font-family: var(--est-serif, serif);
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--est-text);
+}
+
+.heroRule {
+  margin: 1.6rem 0;
+}
+
+.heroSubtitle {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--est-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.heroCta {
+  padding: 1rem 2rem;
+  font-size: 0.78rem;
+}
+
+.heroSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 1.6rem;
+  border: 1px solid var(--est-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--est-text);
+  text-decoration: none;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.heroSecondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--est-primary);
+  color: var(--est-primary);
+}
+
+/* Desktop: a foto sangra até a borda direita e ganha a curva orgânica. */
+@media (min-width: 900px) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
+  .heroMedia {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    aspect-ratio: auto;
+    border-radius: 0 0 0 40%;
+  }
+  .heroInner {
+    padding: 5rem 1.25rem;
+  }
+  .heroComFoto .heroTexto {
+    max-width: min(27rem, 40vw);
+  }
+}
+
+/* Entrada sequenciada do hero. */
+@keyframes estRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroEyebrow,
+.heroTitle,
+.heroRule,
+.heroSubtitle,
+.heroActions {
+  animation: estRise 0.6s ease-out both;
+}
+
+.heroEyebrow {
+  animation-delay: 0.2s;
+}
+
+.heroTitle {
+  animation-delay: 0.4s;
+}
+
+.heroRule {
+  animation-delay: 0.6s;
+}
+
+.heroSubtitle {
+  animation-delay: 0.8s;
+}
+
+.heroActions {
+  animation-delay: 1s;
+}
+
+/* ── Seções — base compartilhada ───────────────────────── */
+
+.section {
+  padding: 6rem 1.25rem;
+}
+
+.sectionInner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.sectionBgBase {
+  background: var(--est-bg);
+  color: var(--est-text);
+}
+
+.sectionBgSurface {
+  background: var(--est-surface);
+  color: var(--est-text);
+}
+
+.sectionLabel {
+  margin: 0 0 0.85rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--est-primary);
+}
+
+.sectionTitle {
+  font-family: var(--est-serif, serif);
+  margin: 0;
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--est-text);
+}
+
+.sectionRule {
+  margin: 1.35rem 0 0;
+}
+
+.sectionLead,
+.empty {
+  margin: 1.35rem 0 0;
+  max-width: 34rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--est-muted);
+}
+
+/* ── 3. Serviços ───────────────────────────────────────── */
+
+.grupo {
+  margin-top: 3rem;
+}
+
+.grupoTitulo {
+  margin: 0 0 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--est-primary);
+}
+
+.servicoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.servicoCard {
+  background: var(--est-card);
+  border: 1px solid var(--est-border);
+  border-radius: var(--est-radius);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servicoCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--est-primary);
+  box-shadow: var(--est-shadow);
+}
+
+.servicoTrigger {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 2rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.servicoIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--est-primary-soft);
+  color: var(--est-primary);
+}
+
+.servicoNome {
+  font-family: var(--est-serif, serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Só o card grande do bento mostra a descrição; nos demais ela abre no clique. */
+.servicoDesc {
+  display: none;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--est-muted);
+}
+
+.servicoFooter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.servicoMeta {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--est-muted);
+}
+
+.servicoPreco {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--est-primary);
+}
+
+@media (min-width: 700px) {
+  .servicoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Bento: 1 card grande (2 col × 2 linhas) + 2 pequenos por fileira. */
+@media (min-width: 1024px) {
+  .servicoGrid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(10rem, auto);
+  }
+  .servicoCard:nth-child(3n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .servicoCard:nth-child(3n + 1) .servicoNome {
+    font-size: 1.5rem;
+  }
+  .servicoCard:nth-child(3n + 1) .servicoDesc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .servicoCard:nth-child(3n + 1) .servicoTrigger {
+    padding: 2.5rem;
+  }
+}
+
+/* ── 4. Profissionais ──────────────────────────────────── */
+
+.equipeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.equipeCard {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: var(--est-radius);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.equipeCard:hover {
+  transform: translateY(-4px);
+  background: var(--est-card);
+  box-shadow: var(--est-shadow-soft);
+}
+
+.equipeFoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--est-radius);
+  background: color-mix(in srgb, var(--est-text) 8%, var(--est-bg));
+}
+
+.equipeFotoImg {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.equipeCard:hover .equipeFotoImg {
+  transform: scale(1.03);
+}
+
+.equipeInicial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--est-serif, serif);
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--est-primary);
+}
+
+.equipeNome {
+  font-family: var(--est-serif, serif);
+  margin: 1.15rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.equipeEsp {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--est-primary);
+}
+
+.equipeNota {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--est-muted);
+}
+
+@media (min-width: 640px) {
+  .equipeGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .equipeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── 5. Sobre ──────────────────────────────────────────── */
+
+.sobreGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sobreCentro {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sobreCentro .sectionRule {
+  margin-inline: auto;
+}
+
+.sobreCentro .sectionLead,
+.sobreCentro .sobreTexto {
+  margin-inline: auto;
+}
+
+.sobreTexto {
+  margin: 1.6rem 0 0;
+  max-width: 36rem;
+  font-weight: 300;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--est-muted);
+}
+
+.sobreDestaque {
+  color: var(--est-primary);
+}
+
+.sobreFoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--est-bg);
+}
+
+.sobreFotoImg {
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .sobreGrid {
+    grid-template-columns: 55fr 45fr;
+    gap: 4rem;
+  }
+}
+
+/* ── 6. Portfólio (seção compartilhada) ────────────────── */
+
+/* Portfólio, galeria e FAQ vêm de componentes compartilhados com estilo
+   inline próprio: aqui só ajustamos fundo, serifada e cor dos títulos. */
+.secaoCompartilhada {
+  background: var(--est-bg);
+  color: var(--est-text);
+}
+
+.secaoCompartilhada h2 {
+  font-family: var(--est-serif, serif);
+  font-weight: 400;
+  color: var(--est-primary);
+}
+
+/* Só o label acima do título (filho direto da section), nunca o corpo. */
+.secaoCompartilhada section > p {
+  color: var(--est-muted);
+}
+
+/* ── 7. Avaliações ─────────────────────────────────────── */
+
+.avaliacaoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.avaliacaoCard {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem 1.85rem 1.85rem;
+  background: var(--est-card);
+  border: 1px solid var(--est-border);
+  border-top: 3px solid var(--est-primary);
+  border-radius: var(--est-radius);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avaliacaoCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--est-shadow);
+}
+
+.avaliacaoAspas {
+  position: absolute;
+  top: -1.5rem;
+  right: 1rem;
+  font-family: var(--est-serif, serif);
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--est-primary);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.avaliacaoConteudo {
+  position: relative;
+  z-index: 1;
+}
+
+.estrelas {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  color: var(--est-primary);
+}
+
+.avaliacaoTexto {
+  margin: 1rem 0 0;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--est-text);
+}
+
+.avaliacaoAutor {
+  margin: 1.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--est-text);
+}
+
+.avaliacaoData {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--est-muted);
+}
+
+@media (min-width: 860px) {
+  .avaliacaoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Pacotes & Produtos ────────────────────────────────── */
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.pacoteCard,
+.produtoCard {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 2rem;
+  background: var(--est-card);
+  border: 1px solid var(--est-border);
+  border-radius: var(--est-radius);
+  color: inherit;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pacoteCard:hover,
+.produtoCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--est-primary);
+  box-shadow: var(--est-shadow);
+}
+
+.pacoteNome,
+.produtoNome {
+  font-family: var(--est-serif, serif);
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.pacoteDesc {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--est-muted);
+}
+
+.pacoteMeta {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--est-muted);
+}
+
+.pacotePreco,
+.produtoPreco {
+  margin: 1.1rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--est-primary);
+}
+
+.pacoteCta {
+  margin-top: 1.5rem;
+}
+
+.produtoCard {
+  padding: 1.25rem;
+}
+
+.produtoFoto {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+  background: var(--est-bg);
+}
+
+.produtoFotoImg {
+  object-fit: cover;
+}
+
+.produtoNome {
+  font-size: 1.02rem;
+}
+
+.produtoPreco {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 700px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .produtoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── 8. Contato ────────────────────────────────────────── */
+
+.contato {
+  border-top: 1px solid color-mix(in srgb, var(--est-border) 60%, transparent);
+}
+
+.contatoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.contatoInfo {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.contatoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contatoIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--est-primary-soft);
+  border: 1px solid var(--est-primary-hair);
+  color: var(--est-primary);
+}
+
+.contatoIconSvg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.contatoLabel {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--est-primary);
+}
+
+.contatoTexto {
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--est-text);
+}
+
+.contatoLink {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: var(--est-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--est-primary-hair);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.contatoLink:hover {
+  color: var(--est-primary);
+  border-bottom-color: var(--est-primary);
+}
+
+.whatsappCta {
+  align-self: start;
+  padding: 0.95rem 1.75rem;
+}
+
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--est-border);
+  border-radius: 999px;
+  color: var(--est-text);
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.socialLink:hover {
+  transform: translateY(-2px);
+  border-color: var(--est-primary);
+  color: var(--est-primary);
+}
+
+.socialSvg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.mapWrap {
+  overflow: hidden;
+  min-height: 300px;
+  border-radius: var(--est-radius);
+  border: 1px solid var(--est-border);
+}
+
+@media (min-width: 900px) {
+  .contatoGrid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .mapWrap {
+    height: 100%;
+  }
+}
+
+/* ── 9. Footer ─────────────────────────────────────────── */
+
+.footer {
+  background: var(--est-text);
+  color: var(--est-bg);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.footerPowered {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.footerPowered:hover {
+  opacity: 0.85;
+}
+
+/* ── Reveal ao entrar na viewport ──────────────────────── */
+
+.reveal,
+.revealVisible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .revealVisible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroEyebrow,
+  .heroTitle,
+  .heroRule,
+  .heroSubtitle,
+  .heroActions {
+    animation: none;
+  }
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

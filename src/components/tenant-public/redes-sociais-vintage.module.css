@@ -1,0 +1,97 @@
+.section {
+  position: relative;
+  background: var(--bg-vintage);
+  padding: 64px clamp(24px, 6vw, 80px);
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 3px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  padding: 12px 0;
+  margin-bottom: 40px;
+}
+
+.headerRule {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--paper) 35%, transparent);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--paper);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--accent-vintage);
+  background: transparent;
+  color: var(--accent-vintage);
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+.link:hover .iconBox,
+.link:focus-visible .iconBox {
+  background: var(--accent-vintage);
+  color: var(--bg-vintage);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-vintage);
+}
